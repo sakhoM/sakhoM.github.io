@@ -1,0 +1,22 @@
+<?php
+/**
+ * Fichier : deconnexion.php
+ * Description : Détruit la session et déconnecte l'utilisateur (ou admin)
+ */
+
+session_start();
+
+// Détruire toutes les variables de session
+$_SESSION = array();
+
+// Détruire la session
+session_destroy();
+
+// Message de confirmation
+session_start();
+$_SESSION['succes'] = "Vous avez été déconnecté avec succès";
+
+// Rediriger vers la page de connexion
+header("Location: connexion.php");
+exit();
+?>
