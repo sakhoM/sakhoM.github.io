@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse</title>
+    <style>
+        * {
+            margin: 0;
+             /* background-color: rgb(72, 49, 19); */
+        }
+
+        section {
+            background-color: rgb(72, 49, 19);
+            /* width: 100vw; */
+            height: 100vh;
+            
+        }
+
+        /* header */
+        header {
+            padding: 4rem;
+            background-color: antiquewhite;
+            width: 30%;
+            text-align: center;
+            position: relative;
+            left: 25%;
+            top: 20%;
+        }
+
+        input {
+            /* width: 50%; */
+            position: absolute;
+            bottom: 7rem;
+            right: 25%;
+            width: 70%;
+            height: 15%;
+
+        }
+
+        input:focus {
+            border: 2px solid antiquewhite;
+            border-color: antiquewhite;
+            outline: none;
+        }
+
+        button {
+            position: relative;
+            top: 6rem;
+        }
+
+        /* main */
+        main {
+            width: 100%;
+            /* padding:  14%; */
+            display: flex;
+            position: relative;
+            top: 15rem;
+            gap: 5%;
+            justify-content: space-around;
+
+        }
+
+        .block {
+
+            text-align: center;
+            font-size: 2rem;
+            color: black;
+            width: 20%;
+            height: 20vh;
+            background-color: antiquewhite;
+
+        }
+
+        .ecriture {
+            position: relative;
+            top: 17rem;
+            display: flex;
+            justify-content: space-around;
+            color: aliceblue;
+            font-size: 1.5rem;
+        }
+        .pr{
+            height:40vh;
+            
+            background-color: rgb(72, 49, 19);
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <header>
+            <div>
+                <form action="">
+                    <div>
+
+                        <input id="saisir" type="text" placeholder="ecrire">
+                    </div>
+                    <button id="bt"> Analyser </button>
+                </form>
+
+            </div>
+        </header>
+        <main>
+
+            <div class="block" id="mot"></div>
+            <div class="block" id="car"></div>
+            <div class="block" id="ph"></div>
+        </main>
+        <div class="ecriture">
+            <p>mot</p>
+            <p>caracter</p>
+            <p>phrase</p>
+        </div>
+    </section>
+    <div class="pr"></div>
+
+    <script>
+        btn = document.getElementById("bt")
+        btn.addEventListener("click", (e) => {
+            // mots
+            e.preventDefault(); // Empêche la soumission du formulaire
+
+
+
+            let vl = document.getElementById("saisir").value
+            function Analysemot() {
+                
+                if (vl.trim() == "") {
+                    return 0
+            }
+                // mot
+                let res = vl.trim().split(/\s+/).length
+                return res
+                // let mot=document.getElementById("mot")
+                // mot.textContent=`${ res}`
+
+            }
+
+
+            // caractere
+
+            function analysecar() {
+                let caractere = vl.length
+                return caractere
+
+            }
+            function analysep() {
+                let phrase = vl.split(/[.!?]+/).length -1;
+                return phrase
+            }
+
+
+            //   mot
+            let resultat = Analysemot()
+            let mot = document.getElementById("mot")
+            mot.textContent = resultat
+            // car
+            let resc = analysecar()
+            let car = document.getElementById("car")
+            car.textContent = resc
+            // phrase
+            let rep = analysep()
+            let ph = document.getElementById("ph")
+            ph.textContent = rep
+
+
+
+        })
+
+    </script>
+
+</body>
+
+</html>
